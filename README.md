@@ -1,6 +1,12 @@
-# Spicetify Extension — Playbar Toggle + UI Redesign
+# Playbar Control: a Spotify UI redesign for Spicetify
 
-A single Spicetify extension that replaces the default playbar and adds multiple UI enhancements across the app. It includes a custom playbar, discography carousel, library overlay, and a custom sidebar.
+A single Spicetify extension that rebuilds Spotify's playbar and adds a numbered artist-discography carousel, a "Browse All" overlay and a categorized sidebar.
+
+![Artist page with the discography carousel, custom sidebar and custom playbar](src/images/artist-discography.png)
+
+**Install:** from the Spicetify Marketplace (search "Playbar Control", once listed), or see [Installation](#installation).
+
+**Technically interesting:** every Spotify request on artist pages goes through one controller (`src/discographyController.ts`): a small state machine (one ArtistView call, a cooldown, then delayed batched hydration) that aborts on navigation, so browsing a big discography doesn't trip Spotify's 429 rate limits.
 
 ## What’s Included
 
@@ -43,37 +49,34 @@ A single Spicetify extension that replaces the default playbar and adds multiple
 
 ## Installation
 
-### Prerequisites
+### Option A: Spicetify Marketplace
 
-- Node.js + npm
-- Spicetify CLI installed and configured
+Open Marketplace in Spotify, search for **Playbar Control**, click Install. (Pending listing; see the repo's open PR.)
 
-### Setup
+### Option B: prebuilt file
 
-1. Copy this folder to your Spicetify extensions directory:
-   - Linux/macOS: ~/.config/spicetify/Extensions/spicetify-playbar-toggle
-   - Windows: %APPDATA%\spicetify\Extensions\spicetify-playbar-toggle
-
-2. Install dependencies:
+1. Download [`marketplace/playbar-toggle.js`](marketplace/playbar-toggle.js) into your Spicetify Extensions folder:
+   - Linux/macOS: `~/.config/spicetify/Extensions/`
+   - Windows: `%APPDATA%\spicetify\Extensions\`
+2. Enable it and apply:
 
    ```bash
-   cd spicetify-playbar-toggle
-   npm install
-   ```
-
-3. Build the extension:
-
-   ```bash
-   npm run build
-   ```
-
-4. Apply with Spicetify:
-
-   ```bash
+   spicetify config extensions playbar-toggle.js
    spicetify apply
    ```
 
-5. Restart Spotify
+### Option C: build from source
+
+Requires Node.js + npm and the Spicetify CLI.
+
+```bash
+git clone https://github.com/bodlasahith/spicetify-ui-redesign.git
+cd spicetify-ui-redesign
+npm install
+npm run build          # builds and copies playbar-toggle.js into your Spicetify Extensions folder
+spicetify config extensions playbar-toggle.js
+spicetify apply
+```
 
 ---
 
@@ -136,7 +139,7 @@ function revertRearrangements(): void {
 
 ## Build Output
 
-Compiled file: marketplace/playbar-toggle.js
+`npm run build:marketplace` writes the minified bundle to `marketplace/playbar-toggle.js`. That file is committed because the Spicetify Marketplace installs it straight from the repo, so rebuild and commit it after changing `src/`.
 
 ---
 
@@ -146,6 +149,10 @@ Inspired by https://www.youtube.com/watch?v=suhEIUapSJQ
 
 ## Screenshots
 
-![Image #1](src/images/Screenshot%202026-01-31%20at%2011.21.40%E2%80%AFPM.png)
+Artist page: numbered discography carousel, custom sidebar and playbar.
 
-![Image #2](src/images/Screenshot%202026-01-31%20at%2011.22.35%E2%80%AFPM.png)
+![Artist page](src/images/artist-discography.png)
+
+Browse All overlay with category carousels.
+
+![Browse All overlay](src/images/browse-overlay.png)
