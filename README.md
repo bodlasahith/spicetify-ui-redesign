@@ -6,7 +6,7 @@ A single Spicetify extension that rebuilds Spotify's playbar and adds a numbered
 
 **Install:** from the Spicetify Marketplace (search "Playbar Control", once listed), or see [Installation](#installation).
 
-**Technically interesting:** every Spotify request on artist pages goes through one controller (`src/discographyController.ts`): a small state machine (one ArtistView call, a cooldown, then delayed batched hydration) that aborts on navigation, so browsing a big discography doesn't trip Spotify's 429 rate limits.
+**Technically interesting:** every Spotify request on artist pages goes through one controller (`src/discographyController.ts`): a small state machine (one ArtistView call, a cooldown, then delayed batched hydration) that aborts on navigation, built to keep big discographies from tripping Spotify's 429 rate limits.
 
 ## What’s Included
 
