@@ -1,9 +1,21 @@
 [
-    {
-      "name": "Playbar Control",
-      "description": "Toggle button that controls playbar UI rearrangements and customizations",
-      "main": "marketplace/playbar-toggle.js",
-      "readme": "README.md"
-    }
+  {
+    "name": "Playbar Control",
+    "description": "Custom playbar, artist discography carousel, Browse overlay and categorized sidebar for Spotify.",
+    "preview": "src/images/artist-discography.png",
+    "main": "marketplace/playbar-toggle.js",
+    "readme": "README.md",
+    "authors": [
+      {
+        "name": "bodlasahith",
+        "url": "https://github.com/bodlasahith"
+      }
+    ],
+    "tags": [
+      "playbar",
+      "sidebar",
+      "discography",
+      "ui"
+    ]
+  }
 ]
-

@@ -5,7 +5,9 @@
   "scripts": {
     "build": "spicetify-creator",
     "build-local": "spicetify-creator --out=dist --minify",
-    "watch": "spicetify-creator --watch"
+    "watch": "spicetify-creator --watch",
+    "build:marketplace": "spicetify-creator --out=marketplace --minify",
+    "typecheck": "tsc --noEmit"
   },
   "license": "MIT",
   "devDependencies": {
