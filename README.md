@@ -84,6 +84,7 @@ spicetify apply
 
 ```bash
 npm run watch
+npm run typecheck      # tsc --noEmit; types for the Spicetify global are in src/types/spicetify.d.ts
 ```
 
 ---

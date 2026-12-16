@@ -97,7 +97,8 @@ async function fetchArtistView(artistId: string): Promise<any> {
 
     const data = await Spicetify.CosmosAsync.get(url);
 
-    if (phase === "ABORTED") {
+    // `phase` can change while awaiting (abort()); the cast stops TS narrowing it away.
+    if ((phase as Phase) === "ABORTED") {
       console.log("[DiscographyController] Aborted after artistview fetch");
       return null;
     }

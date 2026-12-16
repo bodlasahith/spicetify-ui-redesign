@@ -433,7 +433,7 @@ function showQueue(): void {
 /**
  * Creates a control button with icon and click handler
  */
-function createControlButton(icon: string, label: string, onClick: () => void): HTMLButtonElement {
+function createControlButton(icon: string, label: string, onClick: (event: MouseEvent) => void): HTMLButtonElement {
   const button = document.createElement("button");
   button.className = "custom-playbar-btn";
   button.setAttribute("aria-label", label);
@@ -1186,69 +1186,6 @@ function injectCustomPlaybarStyles(): void {
   `;
 
   styleElement.textContent = css;
-}
-
-/**
- * Creates the toggle button with icon
- */
-function createToggleButton(): HTMLButtonElement {
-  const button = document.createElement("button");
-  button.setAttribute("data-testid", "playbar-toggle-button");
-  button.setAttribute("aria-pressed", toggleState.isToggled.toString());
-  button.setAttribute("aria-label", "Toggle");
-  button.setAttribute("data-encore-id", "buttonTertiary");
-  button.className =
-    "Button-sc-1dqy6lx-0 Button-buttonTertiary-small-iconOnly-isUsingKeyboard-useBrowserDefaultFocusStyle e-91000-overflow-wrap-anywhere e-91000-button-tertiary--icon-only playbar-toggle-button";
-
-  const iconSpan = document.createElement("span");
-  iconSpan.setAttribute("aria-hidden", "true");
-  iconSpan.className = "e-91000-button__icon-wrapper";
-
-  // Create SVG icon (star icon as example - you can change this)
-  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-  svg.setAttribute("data-encore-id", "icon");
-  svg.setAttribute("role", "img");
-  svg.setAttribute("aria-hidden", "true");
-  svg.setAttribute("class", "e-91000-icon e-91000-baseline");
-  svg.setAttribute("viewBox", "0 0 16 16");
-  svg.setAttribute(
-    "style",
-    "--encore-icon-height: var(--encore-graphic-size-decorative-smaller); --encore-icon-width: var(--encore-graphic-size-decorative-smaller);",
-  );
-
-  const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-  path.setAttribute(
-    "d",
-    "M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8",
-  );
-  svg.appendChild(path);
-
-  iconSpan.appendChild(svg);
-  button.appendChild(iconSpan);
-
-  // Add click handler
-  button.addEventListener("click", () => {
-    toggleOverlay();
-    button.setAttribute("aria-pressed", toggleState.isToggled.toString());
-    console.log("[Playbar Control] Toggled:", toggleState.isToggled);
-
-    if (toggleState.isToggled) {
-      applyRearrangements();
-      button.style.color = "var(--text-bright-accent, #1db954)";
-    } else {
-      revertRearrangements();
-      button.style.color = "inherit";
-    }
-
-    // Dispatch custom event for other extensions to listen to
-    window.dispatchEvent(
-      new CustomEvent("playbar-toggle-changed", {
-        detail: { isToggled: toggleState.isToggled },
-      }),
-    );
-  });
-
-  return button;
 }
 
 /**
@@ -3003,7 +2940,7 @@ function searchSidebarItems(query: string): void {
     }
   }
 
-  const folders = sidebar.querySelectorAll(".custom-sidebar-folder");
+  const folders = sidebar.querySelectorAll<HTMLElement>(".custom-sidebar-folder");
 
   // Get categories excluding likedSongs (which is rendered as standalone)
   const folderCategories = sidebarCategories.filter((cat) => cat.type !== "likedSongs");
